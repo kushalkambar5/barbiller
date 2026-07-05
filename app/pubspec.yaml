@@ -1,0 +1,72 @@
+name: bar_biller
+description: "BarBiller — Multi-platform billing & POS system for Indian retail shops."
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: ^3.6.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+
+  # State Management & DI
+  flutter_bloc: ^8.1.5
+  bloc: ^8.1.4
+  get_it: ^7.6.7
+  equatable: ^2.0.5
+
+  # Functional Programming
+  fpdart: ^1.1.0
+
+  # Navigation
+  go_router: ^14.0.0
+
+  # Networking
+  dio: ^5.4.0
+  connectivity_plus: ^6.0.3
+
+  # Local Database
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+
+  # Code Generation Annotations
+  json_annotation: ^4.9.0
+
+  # UI & Utilities
+  google_fonts: ^6.1.0
+  vibration: ^3.1.8
+  intl: ^0.19.0
+  uuid: ^4.5.2
+  share_plus: ^9.0.0
+  image_picker: ^1.1.2
+  path_provider: ^2.1.2
+
+  # Scanner & Printer
+  mobile_scanner: ^5.1.0
+  print_bluetooth_thermal: ^1.1.2
+
+  # PDF Generation
+  pdf: ^3.10.8
+  printing: ^5.12.0
+
+  # Charts
+  fl_chart: ^0.68.0
+
+  # Permissions
+  permission_handler: ^11.3.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+  # Code Generation
+  build_runner: ^2.4.8
+  json_serializable: ^6.7.1
+  hive_generator: ^2.0.1
+  flutter_launcher_icons: ^0.14.4
+
+flutter:
+  uses-material-design: true
