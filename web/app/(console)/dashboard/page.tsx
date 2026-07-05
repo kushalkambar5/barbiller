@@ -126,7 +126,7 @@ export default function Dashboard() {
   if (loading) {
     return (
       <div className="p-10 flex flex-col items-center justify-center min-h-[50vh] gap-4">
-        <Loader2 className="w-8 h-8 text-emerald-500 animate-spin" />
+        <Loader2 className="w-8 h-8 text-brand-green-light animate-spin" />
         <span className="text-sm font-medium text-slate-500">Loading business metrics...</span>
       </div>
     );
@@ -137,12 +137,12 @@ export default function Dashboard() {
       {/* Top Header */}
       <header className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-slate-900 text-pretty">Dashboard</h1>
+          <h1 className="text-3xl font-heading font-extrabold tracking-tight text-slate-900 text-pretty">Dashboard</h1>
           <p className="text-sm text-slate-500 mt-1">Welcome back! Here is a summary of today's retail operations.</p>
         </div>
         <Link
           href="/reports"
-          className="inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white text-sm font-semibold px-5 h-10 rounded-xl shadow-md shadow-emerald-500/10 transition-[color,transform,box-shadow] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50"
+          className="inline-flex items-center justify-center gap-2 bg-brand-green-light hover:bg-brand-green-dark active:scale-95 text-white text-sm font-semibold px-5.5 h-10 rounded-xl shadow-md shadow-brand-green-light/10 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green-light/50 cursor-pointer"
         >
           <TrendingUp className="w-4 h-4" aria-hidden="true" />
           <span>View Business Reports</span>
@@ -153,24 +153,46 @@ export default function Dashboard() {
       <section className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6" aria-label="Key Performance Indicators">
         {metrics.map((m, idx) => {
           const Icon = m.icon;
+          const isRevenue = m.label === "Today's Revenue";
           return (
-            <div key={idx} className="p-6 bg-white rounded-2xl border border-slate-100 shadow-sm flex items-center justify-between hover:shadow-md transition-[box-shadow] duration-200">
+            <div 
+              key={idx} 
+              className={`p-6 rounded-2xl border shadow-sm flex items-center justify-between hover:shadow-md transition-all duration-200 ${
+                isRevenue
+                  ? "bg-gradient-to-br from-brand-green-light to-brand-green-dark border-transparent text-white shadow-lg shadow-brand-green-light/15"
+                  : "bg-white border-slate-100/80 text-slate-900"
+              }`}
+            >
               <div className="flex flex-col gap-2 min-w-0">
-                <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider truncate">{m.label}</span>
-                <span className="text-2xl font-bold text-slate-900 font-mono tracking-tight tabular-nums truncate">{m.value}</span>
+                <span className={`text-[10px] font-bold uppercase tracking-wider truncate ${isRevenue ? "text-white/80" : "text-slate-400"}`}>
+                  {m.label}
+                </span>
+                <span className={`text-2.5xl font-extrabold font-mono tracking-tight tabular-nums truncate ${isRevenue ? "text-white" : "text-slate-900"}`}>
+                  {m.value}
+                </span>
                 <div className="flex items-center gap-1.5 text-xs">
-                  <span className={`inline-flex items-center font-bold ${m.isPositive ? "text-emerald-600" : "text-rose-600"}`}>
+                  <span className={`inline-flex items-center font-bold px-2 py-0.5 rounded-full ${
+                    isRevenue
+                      ? "bg-white/20 text-white"
+                      : m.isPositive 
+                      ? "text-brand-green-light bg-brand-green-light/10" 
+                      : "text-rose-600 bg-rose-50"
+                  }`}>
                     {m.isPositive ? (
                       <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     ) : (
                       <ArrowDownRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     )}
-                    {m.change}
+                    <span className="ml-0.5">{m.change}</span>
                   </span>
-                  <span className="text-slate-400">this week</span>
+                  <span className={isRevenue ? "text-white/60" : "text-slate-400"}>this week</span>
                 </div>
               </div>
-              <div className={`w-12 h-12 rounded-xl flex items-center justify-center border shrink-0 ${m.color}`}>
+              <div className={`w-12 h-12 rounded-xl flex items-center justify-center border shrink-0 ${
+                isRevenue 
+                  ? "bg-white/20 border-transparent text-white" 
+                  : m.color
+              }`}>
                 <Icon className="w-5 h-5" aria-hidden="true" />
               </div>
             </div>
@@ -181,12 +203,12 @@ export default function Dashboard() {
       {/* Dashboard Panels */}
       <section className="grid lg:grid-cols-12 gap-8">
         {/* Recent Bills List */}
-        <div className="lg:col-span-8 bg-white border border-slate-100 rounded-2xl p-6 shadow-sm flex flex-col gap-5">
+        <div className="lg:col-span-8 bg-white border border-slate-100/80 rounded-2xl p-6 shadow-sm flex flex-col gap-5">
           <div className="flex justify-between items-center">
-            <h2 className="font-bold text-lg text-slate-900">Recent Sales Transactions</h2>
+            <h2 className="font-heading font-bold text-lg text-slate-900">Recent Sales Transactions</h2>
             <Link 
               href="/bills" 
-              className="text-xs text-emerald-600 font-bold hover:text-emerald-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/30 rounded px-1.5 py-0.5"
+              className="text-xs text-brand-green-light font-bold hover:text-brand-green-dark transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green-light/30 rounded px-1.5 py-0.5"
             >
               View All
             </Link>
@@ -200,8 +222,8 @@ export default function Dashboard() {
               recentBills.map((bill, idx) => (
                 <div key={idx} className="flex justify-between items-center p-3.5 hover:bg-slate-50 rounded-xl transition-colors duration-150">
                   <div className="flex items-center gap-3.5 min-w-0">
-                    <div className="w-10 h-10 bg-slate-100 border border-slate-200/60 rounded-xl flex items-center justify-center text-slate-500 shrink-0">
-                      <FileText className="w-5 h-5" aria-hidden="true" />
+                    <div className="w-10 h-10 bg-slate-50 border border-slate-100 rounded-xl flex items-center justify-center text-slate-500 shrink-0">
+                      <FileText className="w-5 h-5 text-brand-green-light" aria-hidden="true" />
                     </div>
                     <div className="flex flex-col min-w-0">
                       <span className="text-sm font-bold text-slate-900 font-mono tracking-tight">{bill.id}</span>
@@ -210,7 +232,7 @@ export default function Dashboard() {
                   </div>
                   <div className="flex items-center gap-4">
                     <span className="text-sm font-bold text-slate-800 font-mono tabular-nums">{bill.total}</span>
-                    <span className="bg-emerald-50 text-emerald-700 text-xs font-semibold px-2.5 py-0.5 rounded-full border border-emerald-100">
+                    <span className="bg-brand-green-light/10 text-brand-green-light text-xs font-semibold px-2.5 py-0.5 rounded-full border border-brand-green-light/10">
                       {bill.status}
                     </span>
                   </div>
@@ -221,10 +243,10 @@ export default function Dashboard() {
         </div>
 
         {/* Low Stock Indicators */}
-        <div className="lg:col-span-4 bg-white border border-slate-100 rounded-2xl p-6 shadow-sm flex flex-col gap-5">
+        <div className="lg:col-span-4 bg-white border border-slate-100/80 rounded-2xl p-6 shadow-sm flex flex-col gap-5">
           <div className="flex items-center gap-2">
             <AlertTriangle className="w-5 h-5 text-rose-500" aria-hidden="true" />
-            <h2 className="font-bold text-lg text-slate-900">Low Stock Alerts</h2>
+            <h2 className="font-heading font-bold text-lg text-slate-900">Low Stock Alerts</h2>
           </div>
           <div className="flex flex-col gap-5">
             {inventoryAlerts.length === 0 ? (
@@ -242,9 +264,9 @@ export default function Dashboard() {
                         {isZero ? "OUT OF STOCK" : `${alert.stock} left`}
                       </span>
                     </div>
-                    <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                    <div className="w-full bg-slate-50 h-2 rounded-full overflow-hidden">
                       <div
-                        className={`h-full rounded-full transition-[width] duration-500 ease-out ${isZero ? "bg-rose-500" : "bg-amber-500"}`}
+                        className={`h-full rounded-full transition-all duration-500 ease-out ${isZero ? "bg-rose-500" : "bg-amber-500"}`}
                         style={{ width: `${Math.min(100, Math.max(0, (alert.stock / alert.threshold) * 100))}%` }}
                       />
                     </div>

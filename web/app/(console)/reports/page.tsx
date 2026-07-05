@@ -157,7 +157,7 @@ export default function ReportsPage() {
   if (!activeShop || !token) {
     return (
       <div className="p-10 flex flex-col items-center justify-center min-h-[50vh] gap-4">
-        <Loader2 className="w-8 h-8 text-emerald-500 animate-spin" />
+        <Loader2 className="w-8 h-8 text-brand-green-light animate-spin" />
         <span className="text-sm font-medium text-slate-500">Connecting to shop...</span>
       </div>
     );
@@ -166,7 +166,7 @@ export default function ReportsPage() {
   if (loading) {
     return (
       <div className="p-10 flex flex-col items-center justify-center min-h-[50vh] gap-4">
-        <Loader2 className="w-8 h-8 text-emerald-500 animate-spin" />
+        <Loader2 className="w-8 h-8 text-brand-green-light animate-spin" />
         <span className="text-sm font-medium text-slate-500">Loading business reports...</span>
       </div>
     );
@@ -176,14 +176,14 @@ export default function ReportsPage() {
     <div className="p-10 flex flex-col gap-8">
       <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-slate-900 text-pretty">Business Reports</h1>
+          <h1 className="text-3xl font-heading font-extrabold tracking-tight text-slate-900 text-pretty">Business Reports</h1>
           <p className="text-sm text-slate-500 mt-1">Track financial summaries, revenue trends, and GST liabilities.</p>
         </div>
         <div>
           <button
             onClick={handleExportCsv}
             disabled={isExporting}
-            className="inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-600 active:scale-95 disabled:scale-100 disabled:bg-emerald-400 text-white text-sm font-semibold px-5 h-10 rounded-xl shadow-md shadow-emerald-500/10 transition-[color,transform] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50 cursor-pointer disabled:cursor-not-allowed"
+            className="inline-flex items-center justify-center gap-2 bg-brand-green-light hover:bg-brand-green-dark active:scale-95 disabled:scale-100 disabled:bg-brand-green-light/60 text-white text-sm font-semibold px-5.5 h-10 rounded-xl shadow-md shadow-brand-green-light/10 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green-light/50 cursor-pointer disabled:cursor-not-allowed"
           >
             <Download className="w-4 h-4" aria-hidden="true" />
             <span>{isExporting ? "Exporting…" : "Export CSV Sheet"}</span>
@@ -202,9 +202,9 @@ export default function ReportsPage() {
             role="tab"
             aria-selected={reportType === tab.id}
             onClick={() => setReportType(tab.id)}
-            className={`pb-3 px-1 text-sm font-bold border-b-2 transition-[color,border-color] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/20 rounded-t ${
+            className={`pb-3 px-1 text-sm font-bold border-b-2 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green-light/20 rounded-t cursor-pointer ${
               reportType === tab.id
-                ? "border-emerald-500 text-emerald-600"
+                ? "border-brand-green-light text-brand-green-light"
                 : "border-transparent text-slate-400 hover:text-slate-900"
             }`}
           >
@@ -216,10 +216,10 @@ export default function ReportsPage() {
       {reportType === "sales" ? (
         <div className="grid lg:grid-cols-12 gap-8">
           {/* Revenue Chart Card */}
-          <div className="lg:col-span-8 bg-white border border-slate-100 p-6 rounded-2xl shadow-sm flex flex-col gap-6">
+          <div className="lg:col-span-8 bg-white border border-slate-100/85 p-6 rounded-2xl shadow-sm flex flex-col gap-6">
             <div className="flex items-center gap-2">
-              <BarChart3 className="w-5 h-5 text-emerald-500" aria-hidden="true" />
-              <h2 className="font-bold text-lg text-slate-900">Daily Revenue Trend</h2>
+              <BarChart3 className="w-5 h-5 text-brand-green-light" aria-hidden="true" />
+              <h2 className="font-heading font-bold text-lg text-slate-900">Daily Revenue Trend</h2>
             </div>
             
             {/* Chart Area */}
@@ -236,7 +236,7 @@ export default function ReportsPage() {
                     key={idx}
                     tabIndex={0}
                     aria-label={`Revenue for ${d.date}: ₹${d.amount.toLocaleString("en-IN")}, Tax collected: ₹${d.tax.toLocaleString("en-IN")}`}
-                    className="flex-1 flex flex-col items-center gap-2 h-full justify-end group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/20 rounded-t-lg relative"
+                    className="flex-1 flex flex-col items-center gap-2 h-full justify-end group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green-light/20 rounded-t-lg relative cursor-pointer"
                   >
                     {/* Tooltip */}
                     <span className="absolute bottom-[105%] opacity-0 group-hover:opacity-100 group-focus:opacity-100 transition-opacity duration-200 bg-slate-950 text-white text-xs font-semibold px-2.5 py-1.5 rounded-lg shadow-lg pointer-events-none mb-2 z-10 whitespace-nowrap border border-slate-800 font-mono">
@@ -244,7 +244,7 @@ export default function ReportsPage() {
                     </span>
                     {/* Bar */}
                     <span
-                      className="w-full bg-gradient-to-t from-emerald-500 to-emerald-400 hover:from-emerald-600 hover:to-emerald-500 group-focus:from-emerald-600 group-focus:to-emerald-500 rounded-t-lg transition-[background-color,height] duration-200"
+                      className="w-full bg-gradient-to-t from-brand-green-light to-brand-blue hover:from-brand-green-dark hover:to-brand-blue/90 group-focus:from-brand-green-dark group-focus:to-brand-blue/90 rounded-t-lg transition-all duration-250"
                       style={{ height: `${heightPercentage}%` }}
                     />
                     <span className="text-xs text-slate-400 font-medium shrink-0 mt-1">{d.date}</span>
@@ -257,34 +257,34 @@ export default function ReportsPage() {
 
           {/* Revenue Summaries */}
           <div className="lg:col-span-4 flex flex-col gap-6">
-            <div className="bg-white border border-slate-100 p-6 rounded-2xl shadow-sm hover:shadow-md transition-[box-shadow] duration-200">
+            <div className="bg-white border border-slate-100/85 p-6 rounded-2xl shadow-sm hover:shadow-md transition-shadow duration-200">
               <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Gross Revenue</span>
-              <h3 className="text-3xl font-bold text-slate-950 font-mono tracking-tight tabular-nums mt-2">
+              <h3 className="text-3xl font-bold text-slate-900 font-mono tracking-tight tabular-nums mt-2">
                 ₹{grossRevenue.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
               </h3>
-              <p className={`text-xs font-bold mt-1.5 flex items-center gap-1 ${isPositiveChange ? "text-emerald-600" : "text-rose-600"}`}>
-                <span className={`w-1.5 h-1.5 rounded-full ${isPositiveChange ? "bg-emerald-500" : "bg-rose-500"}`} />
+              <p className={`text-xs font-bold mt-1.5 flex items-center gap-1 ${isPositiveChange ? "text-brand-green-light" : "text-rose-600"}`}>
+                <span className={`w-1.5 h-1.5 rounded-full ${isPositiveChange ? "bg-brand-green-light" : "bg-rose-500"}`} />
                 <span>{revenueChange} compared to last week</span>
               </p>
             </div>
-            <div className="bg-white border border-slate-100 p-6 rounded-2xl shadow-sm hover:shadow-md transition-[box-shadow] duration-200">
+            <div className="bg-white border border-slate-100/85 p-6 rounded-2xl shadow-sm hover:shadow-md transition-shadow duration-200">
               <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Net GST Liability</span>
-              <h3 className="text-3xl font-bold text-slate-950 font-mono tracking-tight tabular-nums mt-2">
+              <h3 className="text-3xl font-bold text-slate-900 font-mono tracking-tight tabular-nums mt-2">
                 ₹{netGstLiability.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
               </h3>
-              <p className="text-xs text-emerald-600 font-bold mt-1.5 flex items-center gap-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+              <p className="text-xs text-brand-green-light font-bold mt-1.5 flex items-center gap-1">
+                <span className="w-1.5 h-1.5 rounded-full bg-brand-green-light" />
                 <span>Ready for GSTR-1 filing export</span>
               </p>
             </div>
           </div>
         </div>
       ) : (
-        <div className="bg-white border border-slate-100 rounded-2xl shadow-sm overflow-hidden">
+        <div className="bg-white border border-slate-100/85 rounded-2xl shadow-sm overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse min-w-[700px]">
               <thead>
-                <tr className="bg-slate-50 border-b border-slate-100 text-xs font-semibold text-slate-400 uppercase tracking-wider">
+                <tr className="bg-slate-50/70 border-b border-slate-100 text-xs font-bold text-slate-400 uppercase tracking-wider">
                   <th className="p-4 pl-6">Tax Rate Slab</th>
                   <th className="p-4">Taxable Value</th>
                   <th className="p-4">CGST Collected</th>
@@ -303,7 +303,7 @@ export default function ReportsPage() {
                       <td className="p-4 text-slate-600 font-mono tabular-nums">{d.taxable}</td>
                       <td className="p-4 text-slate-500 font-mono tabular-nums">{halfTaxStr}</td>
                       <td className="p-4 text-slate-500 font-mono tabular-nums">{halfTaxStr}</td>
-                      <td className="p-4 pr-6 text-right font-bold text-emerald-600 font-mono tabular-nums">{d.tax}</td>
+                      <td className="p-4 pr-6 text-right font-bold text-brand-green-light font-mono tabular-nums">{d.tax}</td>
                     </tr>
                   );
                 })}

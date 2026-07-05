@@ -10,12 +10,11 @@ import {
   Clock, 
   Settings, 
   Cloud,
-  ChevronRight,
-  ShieldCheck,
-  UserCheck
+  ChevronRight
 } from "lucide-react";
 import { ShopProvider, useShop } from "../../lib/ShopContext";
 import { UserButton, useUser } from "@clerk/nextjs";
+import Logo from "../../components/Logo";
 
 function ConsoleLayoutContent({
   children,
@@ -40,37 +39,29 @@ function ConsoleLayoutContent({
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 font-sans flex">
+    <div className="min-h-screen bg-slate-100 text-slate-900 font-sans flex">
       {/* Side Navigation Bar */}
-      <aside className="w-64 bg-slate-900 text-slate-400 flex flex-col justify-between p-6 border-r border-slate-800 shrink-0">
+      <aside className="w-64 bg-slate-950 text-slate-400 flex flex-col justify-between p-6 border-r border-slate-900 shrink-0 select-none">
         <div className="flex flex-col gap-8">
           {/* Logo */}
           <Link 
             href="/"
-            className="flex items-center gap-3 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50 rounded-lg p-1 transition-[box-shadow]"
+            className="flex items-center group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green-light/50 rounded-xl p-1 transition-all"
           >
-            <img 
-              src="/favicon.svg" 
-              alt="BarBiller Logo" 
-              className="w-8 h-8 rounded-lg shadow-md shadow-emerald-500/20 group-hover:scale-105 transition-transform duration-200" 
-            />
-            <div className="flex flex-col">
-              <span className="font-semibold text-white tracking-tight text-sm leading-none">BarBiller</span>
-              <span className="text-[10px] text-slate-500 font-medium mt-0.5">POS Console</span>
-            </div>
+            <Logo className="h-8" colorClass="url(#logoGrad)" />
           </Link>
 
           {/* Shop Switcher */}
           {shops.length > 1 ? (
-            <div className="flex flex-col gap-1.5">
-              <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Active Shop</span>
+            <div className="flex flex-col gap-2">
+              <span className="text-[9px] font-bold text-slate-500 uppercase tracking-wider pl-1">Active Shop</span>
               <select
                 value={activeShop?.id || ""}
                 onChange={(e) => {
                   const found = shops.find((s) => s.id === e.target.value);
                   if (found) setActiveShop(found);
                 }}
-                className="bg-slate-800 border border-slate-700 text-white rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-emerald-500 w-full"
+                className="bg-slate-900/60 border border-slate-800/80 text-white rounded-xl px-3.5 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-brand-green-light w-full transition-all cursor-pointer font-medium"
               >
                 {shops.map((s) => (
                   <option key={s.id} value={s.id}>
@@ -80,9 +71,9 @@ function ConsoleLayoutContent({
               </select>
             </div>
           ) : (
-            <div className="bg-slate-800/40 border border-slate-800/50 rounded-xl px-3.5 py-2 flex flex-col gap-0.5">
+            <div className="bg-slate-900/40 border border-slate-900/40 rounded-2xl px-4 py-2.5 flex flex-col gap-1">
               <span className="text-[9px] font-bold text-slate-500 uppercase tracking-wider">Active Shop</span>
-              <span className="text-xs font-semibold text-white truncate">{activeShop?.name || "No Shop"}</span>
+              <span className="text-xs font-bold text-slate-200 truncate">{activeShop?.name || "No Shop"}</span>
             </div>
           )}
 
@@ -96,10 +87,10 @@ function ConsoleLayoutContent({
                 <Link
                   key={item.name}
                   href={item.href}
-                  className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition-[color,background-color,transform] duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50 ${
+                  className={`flex items-center justify-between px-4 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green-light/50 ${
                     isActive
-                      ? "bg-emerald-500 text-white shadow-md shadow-emerald-500/10 font-semibold"
-                      : "hover:bg-slate-800/60 hover:text-slate-200 text-slate-400"
+                      ? "bg-brand-green-light text-white shadow-lg shadow-brand-green-light/10 font-bold"
+                      : "hover:bg-slate-900 hover:text-slate-200 text-slate-400"
                   }`}
                 >
                   <div className="flex items-center gap-3">
@@ -114,26 +105,26 @@ function ConsoleLayoutContent({
         </div>
 
         {/* User profile footer & status */}
-        <div className="flex flex-col gap-4 pt-6 border-t border-slate-800/80">
+        <div className="flex flex-col gap-4 pt-6 border-t border-slate-900">
           {/* Sync Status */}
-          <div className="flex items-center justify-between bg-slate-800/40 border border-slate-800/50 rounded-xl px-3.5 py-2 text-xs text-slate-400">
+          <div className="flex items-center justify-between bg-slate-900/40 border border-slate-900/40 rounded-2xl px-4 py-2.5 text-xs text-slate-400">
             <div className="flex items-center gap-2">
-              <Cloud className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
+              <Cloud className="w-3.5 h-3.5 text-brand-green-light" aria-hidden="true" />
               <span>Cloud Sync</span>
             </div>
-            <div className="flex items-center gap-1.5 font-semibold text-emerald-400 text-[10px]">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            <div className="flex items-center gap-1.5 font-bold text-brand-green-light text-[9px] tracking-wider">
+              <span className="w-1.5 h-1.5 rounded-full bg-brand-green-light animate-pulse" />
               <span>ACTIVE</span>
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 px-1">
             <UserButton />
             <div className="flex flex-col min-w-0">
-              <span className="text-sm font-bold text-white truncate">
+              <span className="text-sm font-bold text-slate-200 truncate">
                 {clerkUser?.fullName || user?.name || "Shop Owner"}
               </span>
-              <span className="text-xs text-slate-500 truncate">
+              <span className="text-[10px] text-slate-500 truncate">
                 {clerkUser?.primaryEmailAddress?.emailAddress || user?.email || ""}
               </span>
             </div>
